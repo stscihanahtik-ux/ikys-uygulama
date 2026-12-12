@@ -5,9 +5,9 @@ const config: CapacitorConfig = {
   appName: 'IKYS',
   webDir: 'public', 
   server: {
-    url: 'https://senin-vercel-linkin.vercel.app', // BURAYA LİNKİ YAZ (Aşağıda açıklaması var)
-    cleartext: true
-  }
+  url: 'https://ikys-uygulama-rjv9.vercel.app',
+  cleartext: true
+}
 };
 
 export default config;
