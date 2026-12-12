@@ -33,13 +33,23 @@ export const metadata: Metadata = {
     title: "İK Akademisi",
   },
   icons: {
+    // ✅ DEĞİŞİKLİK: /icons/ klasörü yok, direkt /logo.png kullanıyoruz
     icon: [
-      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+      { url: "/logo.png", sizes: "192x192", type: "image/png" },
+      { url: "/logo.png", sizes: "512x512", type: "image/png" },
     ],
-    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "/logo.png", sizes: "180x180", type: "image/png" }],
   },
-  keywords: ["insan kaynakları", "iş kanunu", "4857", "5510", "KVKK", "kıdem tazminatı hesaplama", "İK robotu", "Cihan Ahtik"],
+  keywords: [
+    "insan kaynakları",
+    "iş kanunu",
+    "4857",
+    "5510",
+    "KVKK",
+    "kıdem tazminatı hesaplama",
+    "İK robotu",
+    "Cihan Ahtik",
+  ],
   authors: [{ name: "Cihan Ahtik" }],
   creator: "Cihan Ahtik",
 };
