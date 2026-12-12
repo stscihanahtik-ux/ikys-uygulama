@@ -193,7 +193,7 @@ export function HrWorkspace() {
         <div className="mx-auto flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/icons/icon-192.png" alt="İK Akademisi" className="h-10 w-10 rounded-xl shadow-sm" />
+            <img src="/logo.png" alt="İK Akademisi" className="h-10 w-10 shrink-0 rounded-xl bg-white object-contain shadow-sm" />
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-sm font-bold tracking-tight text-slate-900 sm:text-base">{branding.appName}</h1>
@@ -243,7 +243,7 @@ export function HrWorkspace() {
           </div>
         </div>
 
-        <nav aria-label="Ana bölümler" className="mx-auto hidden flex-wrap items-center gap-1.5 px-4 pb-3 sm:px-6 md:flex">
+        <nav aria-label="Ana bölümler" className="mx-auto flex w-full flex-wrap items-center gap-1.5 px-4 pb-3 sm:px-6">
           {navTabs.map((tab) => {
             const active = activeTab === tab.id;
             return (
@@ -259,7 +259,7 @@ export function HrWorkspace() {
       </header>
 
       <div className="flex min-h-0 flex-1 overflow-hidden">
-        <main className="flex-1 overflow-y-auto px-4 py-5 pb-24 sm:px-6 lg:pb-5">
+        <main className="min-w-0 flex-1 overflow-y-auto px-4 py-5 pb-24 sm:px-6 lg:pb-5">
           <div className="mx-auto max-w-5xl">
             {loading ? (
               <div className="flex flex-col items-center justify-center rounded-3xl border border-slate-200 bg-white p-16 text-center shadow-2xs">
