@@ -187,15 +187,16 @@ export function HrWorkspace() {
       <header className="z-30 shrink-0 border-b border-slate-200 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/logo.png"
-              alt="İK Akademisi"
-              className="h-10 w-10 shrink-0 rounded-xl bg-white object-contain shadow-sm"
-              onError={(e) => {
-                (e.target as HTMLImageElement).style.display = "none";
-              }}
-            />
+            {/* Logo - SVG olarak kod icine gomuldu, dosya bagimliligi yok */}
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-teal-500 shadow-sm">
+              <svg viewBox="0 0 40 40" className="h-8 w-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="18" r="5" fill="white" opacity="0.9"/>
+                <circle cx="22" cy="14" r="6" fill="white" opacity="0.8"/>
+                <circle cx="30" cy="20" r="4" fill="white" opacity="0.7"/>
+                <path d="M8 32 Q20 22 32 28" stroke="white" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
+                <path d="M28 12 L34 6 L36 10" stroke="#FBBF24" strokeWidth="2" fill="none" strokeLinecap="round"/>
+              </svg>
+            </div>
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-sm font-bold tracking-tight text-slate-900 sm:text-base">{branding.appName}</h1>
