@@ -1,5 +1,4 @@
 "use client";
-
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   CalendarDays, Scale, Briefcase, Compass, HelpCircle, Bot, Sparkles, Loader2, AlertCircle,
@@ -51,7 +50,6 @@ export function HrWorkspace() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showPlayGuide, setShowPlayGuide] = useState(false);
-
   const [todayInsight, setTodayInsight] = useState<DailyInsightItem | null>(null);
   const [recentInsights, setRecentInsights] = useState<DailyInsightItem[]>([]);
   const [laws, setLaws] = useState<LawItem[]>([]);
@@ -63,13 +61,11 @@ export function HrWorkspace() {
   const [params, setParams] = useState<ProductParams | null>(null);
   const [sgkCodes, setSgkCodes] = useState<SgkCodeItem[]>([]);
   const [branding, setBranding] = useState<Branding>(DEFAULT_BRANDING);
-
   const [selectedLawSlug, setSelectedLawSlug] = useState<string | null>(null);
   const [selectedTechSlug, setSelectedTechSlug] = useState<string | null>(null);
   const [selectedMethodSlug, setSelectedMethodSlug] = useState<string | null>(null);
   const [queuedPrompt, setQueuedPrompt] = useState<string | null>(null);
   const [mobileRobotOpen, setMobileRobotOpen] = useState(false);
-
   const [globalQuery, setGlobalQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const searchRef = useRef<HTMLDivElement | null>(null);
@@ -79,7 +75,6 @@ export function HrWorkspace() {
     if (param === "robot") setMobileRobotOpen(true);
     else if (param && VALID_TABS.includes(param as WorkspaceTab)) setActiveTab(param as WorkspaceTab);
     if (sessionStorage.getItem("splash-seen")) setShowSplash(false);
-
     let active = true;
     async function load() {
       try {
@@ -193,7 +188,14 @@ export function HrWorkspace() {
         <div className="mx-auto flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.png" alt="İK Akademisi" className="h-10 w-10 shrink-0 rounded-xl bg-white object-contain shadow-sm" />
+            <img
+              src="/logo.png"
+              alt="İK Akademisi"
+              className="h-10 w-10 shrink-0 rounded-xl bg-white object-contain shadow-sm"
+              onError={(e) => {
+                (e.target as HTMLImageElement).style.display = "none";
+              }}
+            />
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-sm font-bold tracking-tight text-slate-900 sm:text-base">{branding.appName}</h1>
@@ -204,7 +206,6 @@ export function HrWorkspace() {
               <p className="text-[11px] text-slate-500">{branding.tagline}</p>
             </div>
           </div>
-
           <div className="flex flex-wrap items-center gap-2">
             <div ref={searchRef} className="relative hidden md:block">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -227,7 +228,6 @@ export function HrWorkspace() {
                 </div>
               )}
             </div>
-
             <a href="/hesabim" className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50" title="Hesabım / Üye girişi">
               <UserRound className="h-4 w-4" /> <span className="hidden sm:inline">Hesabım</span>
             </a>
@@ -317,7 +317,6 @@ export function HrWorkspace() {
                 )}
               </>
             )}
-
             <footer className="mt-8 border-t border-slate-200/80 pb-6 pt-4 text-center text-xs text-slate-500">
               <p>
                 Bu uygulama <strong className="text-slate-700">Cihan Ahtik</strong> tarafından yapılmıştır. • {branding.footerNote}
